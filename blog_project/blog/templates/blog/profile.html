@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>我的文章</title>
+</head>
+<body>
+
+<h2>👤 我的文章</h2>
+
+<a href="/">⬅ 返回首页</a>
+
+<hr>
+
+{% for article in articles %}
+
+<div style="border:1px solid #ccc; padding:10px; margin:10px;">
+
+  <h3>
+    <a href="{% url 'article_detail' article.id %}">
+      {{ article.title }}
+    </a>
+  </h3>
+
+  <p>发布时间：{{ article.create_time }}</p>
+
+  <a href="{% url 'edit_article' article.id %}">
+    ✏ 编辑
+  </a>
+
+  &nbsp;
+
+  <a href="{% url 'delete_article' article.id %}"
+     onclick="return confirm('确定删除吗？')">
+    🗑 删除
+  </a>
+
+</div>
+
+{% empty %}
+
+<p>你还没有发布文章</p>
+
+{% endfor %}
+
+</body>
+</html>

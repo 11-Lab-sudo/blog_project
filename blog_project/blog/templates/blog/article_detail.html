@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>{{ article.title }}</title>
+</head>
+<body>
+<!-- 返回首页 -->
+<a href="/">⬅ 返回首页</a>
+<h1>{{ article.title }}</h1>
+<p>
+  作者：{{ article.author.username }}
+</p>
+<p>
+  分类：{{ article.category }}
+</p>
+<p>
+  浏览量：{{ article.views }}
+</p>
+<hr>
+<!-- 文章内容 -->
+<div>
+  {{ article.content }}
+</div>
+<!-- 只有文章作者才能编辑和删除 -->
+{% if user == article.author %}
+
+<br>
+
+<a href="{% url 'edit_article' article.id %}">
+  ✏ 编辑文章
+</a>
+
+&nbsp;&nbsp;
+
+<a href="{% url 'delete_article' article.id %}"
+   onclick="return confirm('确定删除吗？')">
+  🗑 删除文章
+</a>
+
+{% endif %}
+
+<hr>
+<p>
+  标签：
+  {% for tag in article.tags.all %}
+  <span style="background:#ddd; padding:5px;">
+            {{ tag.name }}
+        </span>
+  {% empty %}
+  无标签
+  {% endfor %}
+</p>
+</body>
+</html>

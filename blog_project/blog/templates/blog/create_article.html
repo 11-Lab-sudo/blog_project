@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>发布文章</title>
+</head>
+<body>
+
+<h2>发布文章</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+    标题：
+    <input type="text" name="title"><br><br>
+    封面图：
+    <input type="file" name="cover"><br><br>
+    内容：<br>
+    <textarea name="content" rows="10" cols="50"></textarea><br><br>
+    分类：
+    <select name="category">
+        {% for category in categories %}
+        <option value="{{ category.id }}">
+            {{ category.name }}
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+    标签：<br>
+    {% for tag in tags %}
+    <input type="checkbox" name="tags" value="{{ tag.id }}">
+    {{ tag.name }}
+    {% endfor %}
+
+    <br><br>
+    <button type="submit">发布文章</button>
+</form>
+
+<br>
+<a href="/">返回首页</a>
+
+</body>
+</html>

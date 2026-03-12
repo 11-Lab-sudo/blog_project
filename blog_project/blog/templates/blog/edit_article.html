@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>编辑文章</title>
+</head>
+<body>
+
+<h2>编辑文章</h2>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    标题：
+    <input type="text"
+           name="title"
+           value="{{ article.title }}"><br><br>
+
+    内容：<br>
+    <textarea name="content" rows="10" cols="50">
+{{ article.content }}
+    </textarea><br><br>
+
+    分类：
+    <select name="category">
+        {% for category in categories %}
+        <option value="{{ category.id }}"
+                {% if article.category == category %}
+                selected
+                {% endif %}>
+            {{ category.name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    标签：<br>
+    {% for tag in tags %}
+    <input type="checkbox"
+           name="tags"
+           value="{{ tag.id }}"
+           {% if tag in article.tags.all %}
+           checked
+           {% endif %}
+    >
+    {{ tag.name }}
+    {% endfor %}
+
+    <br><br>
+
+    <button type="submit">保存修改</button>
+
+</form>
+
+<br>
+<a href="{% url 'article_detail' article.id %}">
+    返回文章
+</a>
+
+</body>
+</html>

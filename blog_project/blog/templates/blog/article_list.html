@@ -1,0 +1,105 @@
+<!-- 文章列表页面 -->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>博客文章列表</title>
+</head>
+<div style="float:right;">
+
+  {% if user.is_authenticated %}
+  <a href="{% url 'profile' %}">
+    👤 个人中心
+  </a>
+  <a href="{% url 'create_article' %}">
+    ✍ 发布文章
+  </a>
+  {% endif %}
+
+  {% if user.is_authenticated %}
+  欢迎：{{ user.username }}
+  <a href="{% url 'logout' %}">退出登录</a>
+  {% else %}
+  <a href="{% url 'login' %}">登录</a>
+  |
+  <a href="{% url 'register' %}">注册</a>
+  {% endif %}
+
+</div>
+<br><br>
+<body>
+<h1>📚 博客文章列表</h1>
+<h3>📂 分类：</h3>
+<a href="/">全部</a>
+
+{% for category in categories %}
+<a href="{% url 'category_filter' category.id %}">
+  {{ category.name }}
+</a>
+{% endfor %}
+
+<h3>🏷 标签：</h3>
+
+{% for tag in tags %}
+<a href="{% url 'tag_filter' tag.id %}">
+  {{ tag.name }}
+</a>
+{% endfor %}
+
+{% for article in articles %}
+<div style="border:1px solid #ccc; margin:20px; padding:10px;">
+
+  {% if article.cover %}
+    <img src="{{ article.cover.url }}" style="max-width:1000px;">
+  {% endif %}
+
+  <h2>
+    <!-- 点击标题跳转到详情页 -->
+    <a href="{% url 'article_detail' article.id %}">
+      {{ article.title }}
+    </a>
+  </h2>
+  <p>
+    作者：{{ article.author.username }}
+    <!-- 显示作者 -->
+  </p>
+  <p>
+    分类：{{ article.category }}
+    <!-- 显示分类 -->
+  </p>
+  <p>
+    浏览量：{{ article.views }}
+    <!-- 浏览量 -->
+  </p>
+  <p>
+    {{ article.content|truncatewords:20 }}
+    <!-- 只显示前20个字 -->
+  </p>
+</div>
+<!-- 分页按钮 -->
+<div style="margin-top:30px;">
+
+  {% if articles.has_previous %}
+  <a href="?page={{ articles.previous_page_number }}">
+    ⬅ 上一页
+  </a>
+  {% endif %}
+
+  <span>
+        第 {{ articles.number }} 页 /
+        共 {{ articles.paginator.num_pages }} 页
+    </span>
+
+  {% if articles.has_next %}
+  <a href="?page={{ articles.next_page_number }}">
+    下一页 ➡
+  </a>
+  {% endif %}
+
+</div>
+{% empty %}
+<p>暂无文章</p>
+{% endfor %}
+
+</body>
+</html>
